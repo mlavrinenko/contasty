@@ -1,16 +1,10 @@
 ---
 name: contasty
 description: >-
-  Build a compact, token-cheap map of a codebase with the `contasty` CLI, which
-  strips function bodies, constant values, and long strings while keeping every
-  declaration, signature, and type. Reach for this BEFORE reading a pile of
-  source files just to learn a project's shape — use it whenever you need to
-  understand an unfamiliar repo, map a module's public API or architecture,
-  locate where something is declared, onboard to a new codebase, or fit a large
-  tree into limited context. Triggers include "give me an overview of this
-  repo", "what's the architecture", "what's the public API of X", "I'm new to
-  this project", "map out src/", and any moment you are about to open many files
-  only to skim their structure.
+  Map a codebase cheaply with the `contasty` CLI: it elides function bodies and
+  literals while keeping every declaration, signature and type. Reach for it
+  BEFORE opening a pile of files just to learn a repo's shape, its public API,
+  its architecture, or where something is declared.
 ---
 
 # contasty: compact codebase context
