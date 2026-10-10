@@ -15,6 +15,7 @@ check:
         "chronic cargo test --workspace -q" \
         "chronic just machete" \
         "chronic just check-file-size" \
+        "chronic just check-tasks" \
         "chronic just outdatty-check"
 
 # Fail if a source changed without its dependents being re-confirmed
@@ -78,6 +79,17 @@ count-tests:
 file-sizes:
     #!/usr/bin/env bash
     find . -type f \( -name '*.rs' -o -name '*.md' \) ! -path './target/*' -exec wc -l {} + | sort -rn | head -20
+
+# Validate the task backlog (truth/tasks) against .mindtape/config.toml. Fix a
+# finding by repairing the task, never by loosening the config.
+check-tasks:
+    mt check -q
+
+# Point git at .githooks (commit-msg runs the MindTape commit rules); the dev shell does it on entry
+install-hooks:
+    git config core.hooksPath .githooks
+    chmod +x .githooks/commit-msg
+    echo "installed .githooks"
 
 # Check for oversized files (fails if any exceed limits)
 check-file-size:

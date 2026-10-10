@@ -8,5 +8,8 @@
 - [outdatty.yaml](outdatty.yaml) couples sources to dependents. When `just check`
   reports drift, update the listed dependents, then run `just outdatty-update`
   to re-confirm. Add a group whenever you introduce files that must stay in sync.
+- Tasks live in `truth/tasks/` under MindTape: load the `mindtape` skill, use
+  `mt` for every task change, and flip a task with the commit that carries its
+  work (`Refs: <stem>` footer). See Tasks in CONTRIBUTING.md.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for project conventions and code standards.

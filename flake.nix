@@ -52,6 +52,12 @@
             pretty-php
             rust-analyzer
           ]);
+          shellHook = ''
+            # Wire the tracked commit-msg hook (.githooks/) on every shell
+            # entry, so a fresh clone's first `nix develop` installs it.
+            # Quiet: log noise would print on every shell a contributor opens.
+            just install-hooks > /dev/null 2>&1
+          '';
         };
       }
     );

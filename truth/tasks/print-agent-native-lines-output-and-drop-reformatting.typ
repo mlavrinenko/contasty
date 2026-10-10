@@ -1,9 +1,19 @@
-# 15 — Agent-native `lines` output + drop reformatting
+#import "@local/mindtape:0.2.0": *
+#import "../lib.typ": *
+
+#show: task.with(
+  title: "Print agent-native lines output and drop reformatting",
+  kind: "feat",
+  tags: ("render", "lang", "cli"),
+  status: done(2026, 7, 2),
+)
+
+Converted from the hand-rolled `tasks/15-lines-format.md`; shipped in `05ce5eb`, with the multi-line body fix in `ebc9f6a`.
 
 Make contasty's default output agent-native and honest, and shed the
 formatting machinery that fights it.
 
-## New default format: `lines`
+== New default format: `lines`
 
 ```
 relative/path.ext
@@ -25,7 +35,7 @@ another/path.ext
 `--format=lines` is the default. `markdown` and `json` stay as opt-in alternates
 (json gains the per-file elided ranges).
 
-## Remove reformatting
+== Remove reformatting
 
 Reformatting rewrites kept code and desyncs line numbers from the file, breaking
 the coordinate contract. Delete it wholesale:
@@ -37,7 +47,7 @@ the coordinate contract. Delete it wholesale:
 
 Bonus: smaller crate, one fewer heavy dep.
 
-## Consequences
+== Consequences
 
 - Default output is no longer reparseable (by design, for agents). Update the
   README comparison honestly: line-anchored default, `--format=markdown` for the
@@ -45,7 +55,7 @@ Bonus: smaller crate, one fewer heavy dep.
 - Breaking change: 0.2.0.
 - Rewrite the skill workflow around "read the gap's lines, never the whole file."
 
-## Done when
+== Done when
 
 - Default `contasty <path>` emits the `lines` format; markdown/json behind `--format`.
 - Reformatting fully gone; build has no topiary feature.

@@ -61,19 +61,19 @@ it. Add or adjust groups whenever you introduce files that must move together.
 2. Run `just fmt` to format code
 3. Ensure `just cover` meets the 70% threshold
 
-## Task References
+## Tasks
 
-Every commit footer carries a `Refs:` pointing at the task file it advances:
+The backlog lives in `truth/tasks/`, one Typst file per task, tracked with
+[MindTape](https://github.com/mlavrinenko/mindtape) (`mt`). `truth/goals.typ`
+says what contasty is for; every open task gives each goal a verdict.
 
-```
-Refs: tasks/01-engine-swap.md
-```
-
-Active tasks live in `tasks/`, tracked by the checklist in `tasks/index.md`.
-`tasks/index.md` is permanent; individual `tasks/NN-slug.md` files are cleaned
-up from time to time once their work has shipped. A `Refs:` may therefore point
-at a file no longer in the working tree — it resolves against git history, read
-it with `git show <commit>:tasks/NN-slug.md` or `git log -- tasks/NN-slug.md`
-(e.g. the foundational `01`–`05` tasks removed at the `0.1.0` release).
-A commit that does not advance a planned task (release prep, maintenance, docs)
-uses `Refs: CHANGELOG.md`.
+- File with `mt add -t feat` (or `fix`, `dev`, `docs`, `finding`, `tweak`).
+  Start with `mt wip <stem>`, close with `mt done <stem>`, each flip staged
+  with the work, and name the task in a `Refs: <stem>` footer.
+- `just check` validates the backlog (`just check-tasks`); the `commit-msg`
+  hook (`just install-hooks`, run by the dev shell) holds the footer, flip and
+  CHANGELOG rules from `.mindtape/config.toml`.
+- Commits from before the move carry `Refs: tasks/NN-slug.md` or
+  `Refs: CHANGELOG.md`; tasks 14 to 16 live on as done tasks in `truth/tasks/`,
+  the older files in git history (`git log -- tasks/`). A commit that advances
+  no task (release prep, docs) files none and names none.

@@ -22,10 +22,10 @@ groups:
       docs/custom-rules.md: 82c3d343b9bb682f2b9cbd512a050b64221e10218112d66c97a14c0c29607782
   dev-docs:
     source:
-      Justfile: 58409a78a1c000e164bf9df8ed8c32e4a58e65536e6cc6f5e79a3cc12e989fb7
-      flake.nix: 8e2ed970f23cd25a2cd0a9131c795759255820536a00438d2b52082d32092277
+      Justfile: fe48aea8be97b2c2d1ba882f8ac909e71d1e5a5858523a2ef23aad183d365e5c
+      flake.nix: 9fdb37af146046c2790bd1e6a4499facf965bab3202baf048ba578443b46b9cd
     dependents:
-      CONTRIBUTING.md: 77f87aa6915721ca2e2469ca21ad536cc56b53e3802dee2bd72c43ed7ef3787a
+      CONTRIBUTING.md: 50e0815914e6888e840d8a347aebbaef78ada658ef5b9c6c300988c2c829d2ae
   language-docs:
     source:
       src/lang/mod.rs: adcfb7dd62ab3abb035d27fdb9eb38a364c1abbedd073f75d98241a80af5f0ef
