@@ -20,8 +20,8 @@ fn json_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/json/sample.json");
-    let expected = include_str!("fixtures/json/sample.stripped.json");
+    let src = include_str!("../fixtures/json/sample.json");
+    let expected = include_str!("../fixtures/json/sample.stripped.json");
     let out = strip(src, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

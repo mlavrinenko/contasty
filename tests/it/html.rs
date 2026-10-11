@@ -29,8 +29,8 @@ fn html_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/html/sample.html");
-    let expected = include_str!("fixtures/html/sample.stripped.html");
+    let src = include_str!("../fixtures/html/sample.html");
+    let expected = include_str!("../fixtures/html/sample.stripped.html");
     let out = strip(src, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

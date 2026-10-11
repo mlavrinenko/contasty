@@ -34,8 +34,8 @@ fn java_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/java/sample.java");
-    let expected = include_str!("fixtures/java/sample.stripped.java");
+    let src = include_str!("../fixtures/java/sample.java");
+    let expected = include_str!("../fixtures/java/sample.stripped.java");
     let out = strip(src, true, true, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

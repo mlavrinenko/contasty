@@ -1,4 +1,4 @@
-//! Scala stripping behaviour, driven by `src/lang/rules/scala.yml`.
+//! Kotlin stripping behaviour, driven by `src/lang/rules/kotlin.yml`.
 
 use std::path::Path;
 
@@ -13,10 +13,10 @@ fn strip(
     compact: &CompactConfig,
 ) -> String {
     let reg = Registry::new().expect("registry init");
-    let lang = reg.detect(Path::new("x.scala")).expect("scala registered");
+    let lang = reg.detect(Path::new("x.kt")).expect("kotlin registered");
     lang.strip(
         src,
-        Path::new("x.scala"),
+        Path::new("x.kt"),
         drop_tests,
         drop_comments,
         drop_imports,
@@ -27,74 +27,73 @@ fn strip(
 }
 
 #[test]
-fn scala_extension_is_registered() {
+fn kotlin_extension_is_registered() {
     let reg = Registry::new().expect("registry init");
-    assert!(reg.detect(Path::new("foo.scala")).is_some());
+    assert!(reg.detect(Path::new("foo.kt")).is_some());
 }
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/scala/sample.scala");
-    let expected = include_str!("fixtures/scala/sample.stripped.scala");
+    let src = include_str!("../fixtures/kotlin/sample.kt");
+    let expected = include_str!("../fixtures/kotlin/sample.stripped.kt");
     let out = strip(src, true, true, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }
 
 #[test]
-fn elides_block_and_expression_bodies_keeps_object() {
-    let src = "object O {\n  \
-                   def add(a: Int, b: Int): Int = { a + b }\n  \
-                   def square(x: Int): Int = x * x\n\
+fn elides_block_and_expression_bodies_keeps_class() {
+    let src = "class C {\n    \
+                   fun add(a: Int, b: Int): Int { return a + b }\n    \
+                   fun square(x: Int) = x * x\n\
                }\n";
     let out = strip(src, false, false, false, &CompactConfig::default());
-    assert!(out.contains("object O {"), "object dropped: {out}");
-    assert!(out.contains("def add(a: Int, b: Int): Int = {}"), "{out}");
+    assert!(out.contains("class C {"), "class dropped: {out}");
+    assert!(out.contains("fun add(a: Int, b: Int): Int {}"), "{out}");
     assert!(
-        out.contains("def square(x: Int): Int = {}"),
+        out.contains("fun square(x: Int) {}"),
         "expr body kept: {out}"
     );
-    assert!(!out.contains("a + b"), "block body kept: {out}");
+    assert!(!out.contains("return a + b"), "block body kept: {out}");
     assert!(!out.contains("x * x"), "expr body kept: {out}");
 }
 
 #[test]
 fn drops_imports_keeps_package_under_flag() {
-    let src = "package app\nimport scala.collection.mutable\nobject O {}\n";
+    let src = "package app\nimport kotlin.math.abs\nfun keep() {}\n";
     let out = strip(src, false, false, true, &CompactConfig::default());
     assert!(out.contains("package app"), "package dropped: {out}");
     assert!(
-        !out.contains("import scala.collection.mutable"),
+        !out.contains("import kotlin.math.abs"),
         "import kept: {out}"
     );
 }
 
 #[test]
 fn drops_comments_under_flag() {
-    let src = "// gone\n/* also gone */\nobject O {}\n";
+    let src = "// gone\n/* also gone */\nfun keep() {}\n";
     let out = strip(src, false, true, false, &CompactConfig::default());
     assert!(!out.contains("gone"), "comment kept: {out}");
 }
 
 #[test]
-fn drops_test_classes_under_flag() {
-    let src = "class Calc {}\nclass CalcSpec {}\nclass CalcTest {}\nobject CalcSuite {}\n";
+fn drops_test_function_under_flag() {
+    let src = "fun prod() {}\n@Test\nfun adds() { assertEquals(3, 3) }\n";
     let out = strip(src, true, false, false, &CompactConfig::default());
-    assert!(out.contains("class Calc {"), "prod class dropped: {out}");
-    assert!(!out.contains("CalcSpec"), "spec kept: {out}");
-    assert!(!out.contains("CalcTest"), "test kept: {out}");
-    assert!(!out.contains("CalcSuite"), "suite kept: {out}");
+    assert!(out.contains("fun prod"), "prod dropped: {out}");
+    assert!(!out.contains("@Test"), "annotation kept: {out}");
+    assert!(!out.contains("fun adds"), "test fn kept: {out}");
 }
 
 #[test]
 fn keeps_tests_when_flag_off() {
-    let src = "class CalcSpec {}\n";
+    let src = "@Test\nfun adds() {}\n";
     let out = strip(src, false, false, false, &CompactConfig::default());
-    assert!(out.contains("CalcSpec"), "spec dropped: {out}");
+    assert!(out.contains("fun adds"), "test dropped: {out}");
 }
 
 #[test]
 fn truncates_long_strings_above_threshold() {
-    let src = "object O { val s = \"this string is long enough to truncate\" }\n";
+    let src = "val s = \"this string is long enough to truncate\"\n";
     let compact = CompactConfig {
         elide_min_bytes: 0,
         max_string_bytes: 8,

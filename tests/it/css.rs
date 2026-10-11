@@ -28,8 +28,8 @@ fn css_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/css/sample.css");
-    let expected = include_str!("fixtures/css/sample.stripped.css");
+    let src = include_str!("../fixtures/css/sample.css");
+    let expected = include_str!("../fixtures/css/sample.stripped.css");
     let out = strip(src, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

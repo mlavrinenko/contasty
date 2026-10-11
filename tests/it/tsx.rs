@@ -36,8 +36,8 @@ fn tsx_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/tsx/sample.tsx");
-    let expected = include_str!("fixtures/tsx/sample.stripped.tsx");
+    let src = include_str!("../fixtures/tsx/sample.tsx");
+    let expected = include_str!("../fixtures/tsx/sample.stripped.tsx");
     let out = strip(src, true, true, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

@@ -38,8 +38,8 @@ fn php_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/php/sample.php");
-    let expected = include_str!("fixtures/php/sample.stripped.php");
+    let src = include_str!("../fixtures/php/sample.php");
+    let expected = include_str!("../fixtures/php/sample.stripped.php");
     let out = strip(src, true, true, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

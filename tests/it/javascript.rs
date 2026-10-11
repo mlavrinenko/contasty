@@ -34,8 +34,8 @@ fn javascript_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/javascript/sample.js");
-    let expected = include_str!("fixtures/javascript/sample.stripped.js");
+    let src = include_str!("../fixtures/javascript/sample.js");
+    let expected = include_str!("../fixtures/javascript/sample.stripped.js");
     let out = strip(src, true, true, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }

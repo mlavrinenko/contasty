@@ -28,8 +28,8 @@ fn haskell_extension_is_registered() {
 
 #[test]
 fn fixture_strips_to_snapshot() {
-    let src = include_str!("fixtures/haskell/sample.hs");
-    let expected = include_str!("fixtures/haskell/sample.stripped.hs");
+    let src = include_str!("../fixtures/haskell/sample.hs");
+    let expected = include_str!("../fixtures/haskell/sample.stripped.hs");
     let out = strip(src, true, true, &CompactConfig::default());
     assert_eq!(out, expected, "stripped output drifted from snapshot");
 }
