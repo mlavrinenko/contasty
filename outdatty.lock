@@ -10,7 +10,7 @@ groups:
       src/render.rs: e27c91a591a09d11556b04294197ec30a2fc95d02be60626bc1c1ba25fab3012
     dependents:
       README.md: 630b8abc735f0b330323717857a8bb317fdf288447f4e179d548f0c719550ff3
-      skills/contasty/SKILL.md: 6970b5866c8b1fa0b41a237e54967c9e66e48fd1be69376c9b01eef59925e699
+      skills/contasty/SKILL.md: bade71234cd7c543430190302a4292988bfc5cc71c33ad510877b4c95f87e879
       skills/contasty/references/cli.md: ffeb9169efab60595b6de836abd1d1dc1c50d9d10dcd374276a4ee5e8d3007ca
       www/index.html: c3131ccc6ec198d5d586dfc1abc05cf64bef6deee9b75d2034aa48271193a1cd
   custom-rules-docs:
@@ -22,10 +22,11 @@ groups:
       docs/custom-rules.md: 82c3d343b9bb682f2b9cbd512a050b64221e10218112d66c97a14c0c29607782
   dev-docs:
     source:
-      Justfile: fe48aea8be97b2c2d1ba882f8ac909e71d1e5a5858523a2ef23aad183d365e5c
-      flake.nix: 9fdb37af146046c2790bd1e6a4499facf965bab3202baf048ba578443b46b9cd
+      .config/wt.toml: 00816155a048efd1a41430449a916f16ee68de90929735a71f33cb026849d1a7
+      Justfile: 5058b69031d7819da7182587b85584fd3927075b99eecfcabb595009d477dc06
+      flake.nix: 3d45209fcb6a429172b2d683b582eed4fe8f49a114c8311f512443188712045f
     dependents:
-      CONTRIBUTING.md: 50e0815914e6888e840d8a347aebbaef78ada658ef5b9c6c300988c2c829d2ae
+      CONTRIBUTING.md: 25c82cc688d77f9e398469e54bb534327ff8b748f77baf60e2042b3049a102d8
   language-docs:
     source:
       src/lang/mod.rs: adcfb7dd62ab3abb035d27fdb9eb38a364c1abbedd073f75d98241a80af5f0ef
