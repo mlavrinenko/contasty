@@ -47,6 +47,7 @@
             clippy
             rustfmt
             just
+            worktrunk
             moreutils
             nixd
             pretty-php
