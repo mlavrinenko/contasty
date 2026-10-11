@@ -32,10 +32,15 @@ Minimum 70% coverage enforced via `cargo-tarpaulin`. Run `just cover` to check.
 ## Testing
 
 Any config-layered or CLI-driven behavior needs at least one end-to-end
-assertion in `tests/cli.rs` (or another integration test) that exercises the
+assertion in `tests/it/cli.rs` (or another integration test) that exercises the
 whole pipeline, not only a unit test of the resolver function in isolation.
 A function can be written, unit-tested, and still never wired into `collect` /
 `main`; only an end-to-end test catches that gap.
+
+Integration tests link into one binary: a new one is `tests/it/<name>.rs` plus
+a `mod <name>;` line in `tests/it/main.rs`. A test that needs its own process
+(`tests/dynamic*.rs`: ast-grep's `DynamicLang` registry is process-global and
+set-once) stays a top-level `tests/<name>.rs`.
 
 ## File Size Limits
 

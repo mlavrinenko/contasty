@@ -1,7 +1,7 @@
 # Golden fixtures
 
 Each `<lang>/` holds a `sample.<ext>` input and its `sample.stripped.<ext>`
-golden. The `fixture_strips_to_snapshot` test in `tests/<lang>.rs` strips the
+golden. The `fixture_strips_to_snapshot` test in `tests/it/<lang>.rs` strips the
 sample with every category dropped (tests, comments, imports) at the default
 `CompactConfig` and asserts byte-equality with the golden.
 
