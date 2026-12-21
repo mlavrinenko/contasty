@@ -41,6 +41,7 @@ jobs:
         run: |
           sudo apt-get install -y moreutils
           cargo install cargo-machete linecop outdatty
+          cargo install mindtape-cli --version 0.6.0
 
       - name: Check
         run: just check
