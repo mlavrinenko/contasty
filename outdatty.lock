@@ -40,6 +40,6 @@ groups:
       docs/queries.md: 747d588ce71c3d807904829f0b9a17bbedf3b50dd243ccd4a3d5313d42ac0b93
   release-notes:
     source:
-      Cargo.toml: ece6da9d7ad5ea30f4e227fcd8bc08c7b5239f2cbaf390f4b150203bd5352c57
+      Cargo.toml: 96a7e4ce750720b61723535116128dd9f88bd05f59c335aa37eb120d29329abd
     dependents:
-      CHANGELOG.md: 85e181e529e646104d136f4ae14b959aa7bdf9bbb696e6d234713bd64ff6ccf3
+      CHANGELOG.md: 144d9871a8cacded3a0e40f7b241d052f45d3359bbf3bf1cc8c9d5ae923e3a23

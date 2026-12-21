@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
+### Changed
+
+- The bundled agent skill description is shorter and focused on the triggers
+  that matter, cutting the context it costs on every request it is surfaced on.
+
 ## [0.3.0] - 2026-07-05
 
 ### Changed
@@ -169,7 +176,8 @@ First public release.
   `yaml-language-server` modeline; editor wiring is documented for Zed.
 - Markdown renderer with relative paths in per-file headers.
 
-[Unreleased]: https://github.com/mlavrinenko/contasty/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/mlavrinenko/contasty/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/mlavrinenko/contasty/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/mlavrinenko/contasty/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/mlavrinenko/contasty/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mlavrinenko/contasty/releases/tag/v0.1.0
