@@ -27,7 +27,11 @@
     ),
   ),
   assignee: "agent",
-  status: proposed(2026, 10, 15),
+  status: cancelled(
+    2026,
+    12,
+    22,
+  )[already fixed in 99512fa under follow-mt-0-3s-pack-name-and-template-checks-in-the-config],
 )
 
 == AS-IS
