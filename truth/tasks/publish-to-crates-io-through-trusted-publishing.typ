@@ -27,11 +27,7 @@
     ),
   ),
   assignee: "agent",
-  status: wip(
-    2026,
-    12,
-    22,
-  )[workflow updated; waiting on the next tagged release to dogfood],
+  status: done(2026, 12, 22),
   reviewed: on(2026, 12, 22),
 )
 
