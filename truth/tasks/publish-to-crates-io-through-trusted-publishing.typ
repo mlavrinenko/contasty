@@ -27,7 +27,12 @@
     ),
   ),
   assignee: "agent",
-  status: proposed(2026, 10, 28),
+  status: wip(
+    2026,
+    12,
+    22,
+  )[workflow updated; waiting on the next tagged release to dogfood],
+  reviewed: on(2026, 12, 22),
 )
 
 == AS-IS
