@@ -1,4 +1,4 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
@@ -13,7 +13,7 @@
     ease: slot("ease", kind: "int", default: 5),
   ),
   difficulty: slot("difficulty", kind: "int", default: 3),
-  kind: slot("kind", example: "test"),
+  x-kind: slot("x-kind", example: "test"),
   tags: slot("tags", kind: "list", default: ()),
   estimate: slot("estimate", kind: "text", default: "(src-files: 2)"),
   x-goals: (
@@ -37,13 +37,15 @@
   ),
 )
 
-== Problem
+== AS-IS
 
 #slot(
   "problem",
   kind: "raw",
-  prompt: "Numbered steps anyone can follow, commands in backticks; open the step that shows the defect with 🔴 and quote what it printed",
+  prompt: "Open with one plain line that carries the essence, then numbered steps anyone can follow; open the failing step with 🔴 and quote what it printed",
   example: ```typ
+  A Rust function signature spanning two lines loses its second line.
+
   + Run `contasty src/` on a Rust file whose function signature spans two lines.
   + 🔴 The second line of the signature is missing from the output.
   ```,

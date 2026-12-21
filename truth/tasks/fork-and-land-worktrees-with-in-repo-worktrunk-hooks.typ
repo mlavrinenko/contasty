@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Fork and land worktrees with in-repo worktrunk hooks",
-  kind: "dev",
+  x-kind: "dev",
   priority: ice(
     impact: 5,
     confidence: 0.8,

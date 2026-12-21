@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Link the integration tests into one binary",
-  kind: "dev",
+  x-kind: "dev",
   priority: ice(
     impact: 5,
     confidence: 0.8,

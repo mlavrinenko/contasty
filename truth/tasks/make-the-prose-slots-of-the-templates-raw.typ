@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Make the prose slots of the templates raw",
-  kind: "fix",
+  x-kind: "fix",
   priority: ice(
     impact: 5,
     confidence: 0.8,
@@ -30,7 +30,9 @@
   status: proposed(2026, 10, 15),
 )
 
-== Problem
+== AS-IS
+
+The tweak and finding templates mark prose slots as text, so code spans get escaped.
 
 + Run `mt add -t tweak --describe` or `mt add -t finding --describe` and read the slot table. The slots `why`, `context` and `observation` are `kind: "text"`, and their examples show code spans.
 + 🔴 `mt add` escapes a `text` slot, so a code span typed there is filed as a backslash before each backtick and each `<`, `*`, `#` or `@` inside it. No filed task carries that damage yet, but the next tweak or finding that follows the examples will.

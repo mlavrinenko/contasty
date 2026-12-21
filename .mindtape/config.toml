@@ -3,6 +3,9 @@
 # https://github.com/mlavrinenko/mindtape/blob/main/.mindtape/config.toml.
 extends = ["mindtape:tasks"]
 
+# This repo keeps a Rollback section on every open task, not only stateful ones.
+disable = ["allow-rollback-only-for-stateful-change"]
+
 [tasks]
 
 [[tasks.roots]]
@@ -126,15 +129,15 @@ severity = "error"
 # One milestone and one leaf in flight, no more.
 [[tasks.rules]]
 name = "milestone-wip-cap"
-when = 'status == "wip" && kind == "milestone"'
-assert = 'count(status == "wip" && kind == "milestone") <= 1'
+when = 'status == "wip" && x-kind == "milestone"'
+assert = 'count(status == "wip" && x-kind == "milestone") <= 1'
 message = "close or split the open milestone before opening another"
 severity = "error"
 
 [[tasks.rules]]
 name = "leaf-wip-cap"
-when = 'status == "wip" && kind != "milestone"'
-assert = 'count(status == "wip" && kind != "milestone") <= 1'
+when = 'status == "wip" && x-kind != "milestone"'
+assert = 'count(status == "wip" && x-kind != "milestone") <= 1'
 message = "finish the open task, or split off what is done and close that, before starting another"
 severity = "error"
 
@@ -162,9 +165,14 @@ allowed = [
 
 # Leaf kinds are commit types; `dev` stands where Conventional Commits puts
 # `chore`. A milestone closes through its leaves.
-[tasks.fields.kind]
-values = ["feat", "fix", "refactor", "docs", "test", "dev", "milestone"]
+[tasks.fields.x-kind]
+type = { type = "string", enum = ["feat", "fix", "refactor", "docs", "test", "dev", "milestone"] }
 required = "!terminal"
+examples = ["test"]
+
+# One verdict per goal in truth/goals.typ and truth/process-goals.typ.
+[tasks.fields.x-goals]
+type = { type = "object", additionalProperties = true }
 
 # `max` holds what no agent can finish; `agent` holds the rest.
 [tasks.assignee]
@@ -175,15 +183,16 @@ example = "agent"
 [tasks.comments]
 policy = "forbid"
 
-# The pack's sections plus this repo's `Dogfood`.
+# The pack's sections plus this repo's `Dogfood`. The name matches the pack's
+# rule so this allowlist replaces it.
 [[tasks.body.headers.rules]]
-name = "section-allowlist"
+name = "allow-only-declared-sections"
 action = "allowlist"
 allowed = [
-  { match = "^(Problem|Environment|TO-BE|Source of truth|Changes|Alternatives|Rollback|Out of scope|Dogfood)$" },
+  { match = "^(AS-IS|Environment|TO-BE|Source of truth|Changes|Alternatives|Rollback|Out of scope|Dogfood)$" },
 ]
 when = "!terminal"
-message = "limit an open task to Problem, TO-BE, Changes, Out of scope and Dogfood, plus its kind's own section"
+message = "limit an open task to AS-IS, TO-BE, Changes, Out of scope and Dogfood, plus its kind's own section"
 
 [[tasks.body.headers.rules]]
 name = "one-dogfood-section"
@@ -210,7 +219,7 @@ message = "write how this repo uses the change under Dogfood, or \"Not applicabl
 [[tasks.body.content.rules]]
 name = "dogfood-word-cap"
 path = ["Dogfood"]
-assert = { max-words = 120 }
+assert = { words = { max = 120 } }
 when = "!terminal"
 message = "cut this section to under 120 words, or split the task in two"
 
@@ -241,11 +250,10 @@ values = [
 ]
 
 [[commits.rules]]
-# mt 0.3.0 reads no `trailers`; restore the `Changelog: none` escape once it does.
 name = "changelog-with-product-change"
-when = 'count(files, "@product") >= 1'
+when = 'count(files, "@product") >= 1 && !matches(subject, "^(fixup|squash|amend)! ") && !matches(trailers, "(?i)^Changelog: none$")'
 assert = 'matches(files, "^CHANGELOG[.]md$")'
-message = "add an entry under [Unreleased] in CHANGELOG.md"
+message = "add an entry under [Unreleased] in CHANGELOG.md, or add a `Changelog: none` trailer"
 severity = "error"
 
 [[commits.rules]]

@@ -1,4 +1,4 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 
 #show: task.with(
   title: slot(

@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Ship an end-user agent skill",
-  kind: "feat",
+  x-kind: "feat",
   tags: ("skill", "docs"),
   status: done(2026, 6, 29),
 )

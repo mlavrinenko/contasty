@@ -1,4 +1,4 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
@@ -7,7 +7,7 @@
     prompt: "what should change, imperative verb first",
     example: "Silence the cargo machete banner in the machete gate",
   ),
-  kind: "dev",
+  x-kind: "dev",
   priority: ice(
     impact: slot(
       "impact",
@@ -65,7 +65,14 @@
   ),
 )
 
-== Problem
+== AS-IS
+
+#slot(
+  "essence",
+  kind: "raw",
+  prompt: "One plain line that carries the essence of the finding",
+  example: "The machete recipe prints its banner on every clean run.",
+)
 
 + #slot(
     "context",

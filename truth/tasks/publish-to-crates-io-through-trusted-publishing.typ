@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Publish to crates.io through Trusted Publishing",
-  kind: "dev",
+  x-kind: "dev",
   priority: ice(
     impact: 6,
     confidence: 0.8,
@@ -30,7 +30,9 @@
   status: proposed(2026, 10, 28),
 )
 
-== Problem
+== AS-IS
+
+The release workflow publishes with a hand-stored crates.io token that expires and breaks releases.
 
 + Open `.github/workflows/release.yml` and read the `publish` job.
 + It publishes with `CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}`, a repo secret stored by hand.

@@ -1,4 +1,4 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
@@ -7,7 +7,7 @@
     prompt: "Task title, imperative verb first",
     example: "Keep a multi-line body's opening line verbatim",
   ),
-  kind: "feat",
+  x-kind: "feat",
   priority: ice(
     impact: slot("impact", kind: "int", default: 5),
     confidence: slot("confidence", kind: "float", default: 0.8),
@@ -37,13 +37,15 @@
   ),
 )
 
-== Problem
+== AS-IS
 
 #slot(
   "problem",
   kind: "raw",
-  prompt: "Numbered steps anyone can follow, commands in backticks; open the step that shows the defect with 🔴 and quote what it printed",
+  prompt: "Open with one plain line that carries the essence, then numbered steps anyone can follow; open the failing step with 🔴 and quote what it printed",
   example: ```typ
+  A Rust function signature spanning two lines loses its second line.
+
   + Run `contasty src/` on a Rust file whose function signature spans two lines.
   + 🔴 The second line of the signature is missing from the output.
   ```,

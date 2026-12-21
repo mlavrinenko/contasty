@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Print agent-native lines output and drop reformatting",
-  kind: "feat",
+  x-kind: "feat",
   tags: ("render", "lang", "cli"),
   status: done(2026, 7, 2),
 )

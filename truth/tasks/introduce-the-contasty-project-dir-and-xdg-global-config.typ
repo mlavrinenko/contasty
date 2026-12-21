@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Introduce the .contasty/ project dir and XDG global config",
-  kind: "feat",
+  x-kind: "feat",
   tags: ("config", "query", "walk"),
   status: done(2026, 7, 5),
 )

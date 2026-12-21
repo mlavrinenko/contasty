@@ -1,9 +1,9 @@
-#import "@local/mindtape:0.2.0": *
+#import "@local/mindtape:0.6.0": *
 #import "../lib.typ": *
 
 #show: task.with(
   title: "Follow mt 0.3's pack name and template checks in the config",
-  kind: "dev",
+  x-kind: "dev",
   priority: ice(
     impact: 5,
     confidence: 0.9,
@@ -30,7 +30,9 @@
   status: done(2026, 10, 28),
 )
 
-== Problem
+== AS-IS
+
+The config names a pack that mt 0.3 renamed, and two template slots escape prose.
 
 + Run `mt check` with mt 0.3.0 in this repo.
 + 🔴 It prints `error: .mindtape/config.toml:4: extends: unknown pack: 'mindtape-tasks'` and refuses every command. The pack is `mindtape:tasks` now.
